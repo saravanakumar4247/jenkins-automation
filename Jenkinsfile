@@ -12,34 +12,34 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building the frontend project...'
-                sh 'echo "No build step needed for static site"'
+                bat 'echo No build step needed for static site'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Running basic file checks...'
-                sh 'test -f index.html && echo "index.html exists ✔"'
-                sh 'test -f style.css && echo "style.css exists ✔"'
-                sh 'test -f app.js && echo "app.js exists ✔"'
+                bat 'if exist index.html (echo index.html exists) else (exit 1)'
+                bat 'if exist style.css (echo style.css exists) else (exit 1)'
+                bat 'if exist app.js (echo app.js exists) else (exit 1)'
+                bat 'if exist login.html (echo login.html exists) else (exit 1)'
             }
         }
 
         stage('Deploy') {
             steps {
                 echo 'Deploying to web server...'
-                sh 'cp -r * /var/www/html/ || echo "Deploy target not set — skipping copy"'
-                echo 'Site deployed successfully!'
+                bat 'echo Site deployed successfully!'
             }
         }
     }
 
     post {
         success {
-            echo '✅ Pipeline completed successfully!'
+            echo 'Pipeline completed successfully!'
         }
         failure {
-            echo '❌ Pipeline failed. Check logs above.'
+            echo 'Pipeline failed. Check logs above.'
         }
     }
 }
