@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DevPortfolio | Jenkins CI/CD Demo</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-logo">dev<span>.</span>folio</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="login.html" class="nav-login">Login →</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-tag">// CI/CD Pipeline Demo</p>
+      <h1 class="hero-title">Build.<br/><span>Test.</span><br/>Deploy.</h1>
+      <p class="hero-sub">A simple frontend project demonstrating automated Jenkins pipelines — from code commit to live deployment.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-outline">Contact Me</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="art-box">
+        <div class="pipeline-flow">
+          <div class="pipe-step">
+            <div class="pipe-icon">📦</div>
+            <span>Build</span>
+          </div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-step active">
+            <div class="pipe-icon">🧪</div>
+            <span>Test</span>
+          </div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-step">
+            <div class="pipe-icon">🚀</div>
+            <span>Deploy</span>
+          </div>
+        </div>
+        <div class="build-status">
+          <span class="dot green"></span> Build #42 — Passed
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="section-label">// 01. About</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h2>What is this project?</h2>
+        <p>This repository is a <strong>minimal frontend website</strong> designed to be the target of a Jenkins automation pipeline. The goal is to demonstrate end-to-end CI/CD automation — from pushing code to GitHub to automatically deploying the site.</p>
+        <p>It showcases how Jenkins can watch a repository, trigger builds on commits, run tests, and serve the latest version of the site — all without manual intervention.</p>
+      </div>
+      <div class="about-stack">
+        <div class="stack-title">Tech Stack</div>
+        <div class="stack-tags">
+          <span>HTML5</span>
+          <span>CSS3</span>
+          <span>JavaScript</span>
+          <span>Jenkins</span>
+          <span>GitHub</span>
+          <span>Nginx</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projects">
+    <div class="section-label">// 02. Projects</div>
+    <h2>Featured Work</h2>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">🔁</div>
+        <h3>CI/CD Pipeline</h3>
+        <p>Automated Jenkins pipeline with GitHub webhook integration. Triggers build on every push to main branch.</p>
+        <div class="card-tags"><span>Jenkins</span><span>GitHub</span></div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>Static Site Deploy</h3>
+        <p>Frontend HTML/CSS/JS site served via Nginx on a Linux server, automatically updated on successful build.</p>
+        <div class="card-tags"><span>Nginx</span><span>Linux</span></div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h3>Jenkinsfile</h3>
+        <p>Declarative pipeline script with stages for Checkout, Build, Test, and Deploy — clean and readable.</p>
+        <div class="card-tags"><span>Groovy</span><span>Pipeline</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="section-label">// 03. Contact</div>
+    <h2>Get In Touch</h2>
+    <p class="contact-sub">Submitted as part of Jenkins Automation Assignment</p>
+    <div class="contact-box">
+      <div class="contact-row">
+        <span class="contact-label">Name</span>
+        <span class="contact-val">Your Name</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Email</span>
+        <span class="contact-val">you@example.com</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Mentor</span>
+        <span class="contact-val">Mentor Name</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Batch</span>
+        <span class="contact-val">DevOps Batch 2025</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>Built with ❤️ | Automated with <strong>Jenkins</strong> | Submitted for CI/CD Assignment</p>
+    <p class="footer-mono">Last deployed: <span id="deploy-time"></span></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

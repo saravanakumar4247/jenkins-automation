@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login | DevPortfolio Jenkins CI/CD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0f0f17;
+      --surface: #1a1a26;
+      --border: #2e2e42;
+      --text: #f0f0f8;
+      --muted: #7a7a98;
+      --purple: #7F77DD;
+      --pink: #D4537E;
+      --amber: #EF9F27;
+      --teal: #1D9E75;
+      --red: #E24B4A;
+      --green-bg: #0d2e22;
+      --green-border: #1D9E75;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      padding: 1rem;
+    }
+
+    /* Animated background blobs */
+    body::before {
+      content: '';
+      position: fixed;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(127,119,221,0.15) 0%, transparent 70%);
+      top: -100px; left: -100px;
+      pointer-events: none;
+      animation: floatA 8s ease-in-out infinite;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,83,126,0.12) 0%, transparent 70%);
+      bottom: -80px; right: -80px;
+      pointer-events: none;
+      animation: floatB 10s ease-in-out infinite;
+    }
+    @keyframes floatA { 0%,100%{transform:translate(0,0)} 50%{transform:translate(40px,30px)} }
+    @keyframes floatB { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-30px,-40px)} }
+
+    /* Card wrapper */
+    .card {
+      display: flex;
+      width: 100%;
+      max-width: 900px;
+      min-height: 560px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      position: relative;
+      z-index: 1;
+      animation: slideUp 0.5s ease;
+    }
+    @keyframes slideUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ── LEFT PANEL ── */
+    .left {
+      flex: 1;
+      background: linear-gradient(145deg, #534AB7 0%, #D4537E 45%, #EF9F27 75%, #1D9E75 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .left .orb1 { position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,0.1);top:-70px;left:-70px; }
+    .left .orb2 { position:absolute;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,0.08);bottom:-50px;right:-40px; }
+    .left .orb3 { position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,0.13);bottom:100px;left:30px;animation:pulse 3s ease-in-out infinite; }
+    .left .orb4 { position:absolute;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,0.18);top:120px;right:40px;animation:pulse 4s ease-in-out infinite 1s; }
+    @keyframes pulse { 0%,100%{transform:scale(1);opacity:0.8} 50%{transform:scale(1.2);opacity:1} }
+
+    .left-logo { font-size: 13px; color: rgba(255,255,255,0.7); font-family: 'Space Mono', monospace; letter-spacing: 0.1em; margin-bottom: 1.5rem; z-index:1; }
+
+    .left-title {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      color: #fff;
+      text-align: center;
+      line-height: 1.1;
+      z-index: 1;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+
+    .left-sub { font-size: 13px; color: rgba(255,255,255,0.8); font-family: 'Space Mono', monospace; text-align: center; z-index:1; margin-bottom: 2rem; }
+
+    .pipeline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 1;
+      margin-bottom: 2rem;
+    }
+    .pipe-step {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 10px;
+      padding: 0.7rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: #fff;
+      font-family: 'Space Mono', monospace;
+      transition: all 0.3s;
+    }
+    .pipe-step.active {
+      background: rgba(255,255,255,0.32);
+      border-color: rgba(255,255,255,0.7);
+      transform: scale(1.08);
+    }
+    .pipe-step .icon { font-size: 18px; }
+    .pipe-arrow { color: rgba(255,255,255,0.6); font-size: 14px; }
+
+    .left-badges { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; z-index:1; }
+    .left-badge {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      font-size: 11px;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* ── RIGHT PANEL ── */
+    .right {
+      width: 380px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3rem 2.2rem;
+    }
+
+    .right-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 2.2rem; }
+    .right-logo .dot {
+      width: 32px; height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .right-logo .name { font-size: 18px; font-weight: 800; color: var(--text); }
+    .right-logo .name span { color: var(--pink); }
+
+    h2 { font-size: 22px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .sub-text { font-size: 12px; color: var(--muted); font-family: 'Space Mono', monospace; margin-bottom: 1.8rem; }
+
+    /* Success alert */
+    .alert {
+      display: none;
+      font-size: 12px;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--teal);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-family: 'Space Mono', monospace;
+    }
+    .alert.show { display: flex; align-items: center; gap: 8px; animation: fadeIn 0.3s ease; }
+    .alert-err { background: #2e0f0f; border-color: var(--red); color: #f09595; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:translateY(0)} }
+
+    /* Labels & inputs */
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .input-wrap { position: relative; margin-bottom: 1.1rem; }
+    .input-wrap .ico {
+      position: absolute;
+      left: 12px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      pointer-events: none;
+    }
+    .input-wrap input {
+      width: 100%;
+      padding: 11px 12px 11px 38px;
+      background: #0f0f17;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input-wrap input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(127,119,221,0.15); }
+    .input-wrap input.err { border-color: var(--red) !important; box-shadow: 0 0 0 3px rgba(226,75,74,0.15); }
+
+    /* Password toggle */
+    .toggle-eye {
+      position: absolute;
+      right: 12px; top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--muted);
+      user-select: none;
+    }
+
+    /* Remember / forgot row */
+    .flex-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .check-label { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); cursor: pointer; font-family: 'Space Mono', monospace; }
+    .check-label input { accent-color: var(--purple); width: 14px; height: 14px; }
+    .forgot { font-size: 12px; color: var(--purple); cursor: pointer; font-family: 'Space Mono', monospace; text-decoration: none; transition: color 0.2s; }
+    .forgot:hover { color: var(--pink); }
+
+    /* Login button */
+    .btn-login {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: opacity 0.2s, transform 0.15s;
+      margin-bottom: 1.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-login::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0);
+      transition: background 0.2s;
+    }
+    .btn-login:hover { transform: translateY(-2px); opacity: 0.92; }
+    .btn-login:active { transform: scale(0.98); }
+
+    /* Divider */
+    .divider { display: flex; align-items: center; gap: 10px; margin-bottom: 1.2rem; }
+    .divider hr { flex: 1; border: none; border-top: 1px solid var(--border); }
+    .divider span { font-size: 11px; color: var(--muted); font-family: 'Space Mono', monospace; }
+
+    /* Social buttons */
+    .socials { display: flex; gap: 8px; margin-bottom: 1.4rem; }
+    .btn-social {
+      flex: 1;
+      padding: 9px 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #0f0f17;
+      color: var(--text);
+      font-size: 12px;
+      font-family: 'Space Mono', monospace;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .btn-social:hover { transform: translateY(-1px); }
+    .btn-social.google:hover { border-color: var(--amber); color: var(--amber); }
+    .btn-social.github:hover { border-color: var(--teal); color: var(--teal); }
+    .btn-social.gitlab:hover { border-color: var(--pink); color: var(--pink); }
+
+    .signup-row { text-align: center; font-size: 12px; color: var(--muted); font-family: 'Space Mono', monospace; }
+    .signup-row a { color: var(--pink); cursor: pointer; text-decoration: none; font-weight: 700; }
+    .signup-row a:hover { color: var(--purple); }
+
+    /* Colour bar at top */
+    .colour-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--purple), var(--pink), var(--amber), var(--teal));
+      position: absolute;
+      top: 0; left: 0; right: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .card { flex-direction: column; max-width: 420px; }
+      .left { padding: 2rem; min-height: 220px; }
+      .left-title { font-size: 2rem; }
+      .pipeline { display: none; }
+      .right { width: 100%; padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="colour-bar"></div>
+
+  <!-- LEFT -->
+  <div class="left">
+    <div class="orb1"></div>
+    <div class="orb2"></div>
+    <div class="orb3"></div>
+    <div class="orb4"></div>
+
+    <div class="left-logo">// Jenkins CI/CD Portal</div>
+
+    <div class="left-title">Build.<br/>Test.<br/>Deploy.</div>
+    <div class="left-sub">Automate your entire pipeline</div>
+
+    <div class="pipeline" id="pipeline">
+      <div class="pipe-step active" id="ps1">
+        <span class="icon">📦</span>
+        <span>Build</span>
+      </div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step" id="ps2">
+        <span class="icon">🧪</span>
+        <span>Test</span>
+      </div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step" id="ps3">
+        <span class="icon">🚀</span>
+        <span>Deploy</span>
+      </div>
+    </div>
+
+    <div class="left-badges">
+      <span class="left-badge">GitHub Webhook</span>
+      <span class="left-badge">Auto Deploy</span>
+      <span class="left-badge">Nginx</span>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <div class="right-logo">
+      <div class="dot">⚙️</div>
+      <div class="name">dev<span>.</span>folio</div>
+    </div>
+
+    <h2>Welcome back 👋</h2>
+    <p class="sub-text">// Sign in to your account</p>
+
+    <div class="alert" id="alert-ok">✅ Login successful! Redirecting to dashboard...</div>
+    <div class="alert alert-err" id="alert-err">❌ Please enter your username and password.</div>
+
+    <label class="field-label">Username</label>
+    <div class="input-wrap">
+      <span class="ico">👤</span>
+      <input type="text" id="username" placeholder="your_username" autocomplete="username"/>
+    </div>
+
+    <label class="field-label">Password</label>
+    <div class="input-wrap">
+      <span class="ico">🔒</span>
+      <input type="password" id="password" placeholder="••••••••" autocomplete="current-password"/>
+      <span class="toggle-eye" id="eye" onclick="toggleEye()">👁️</span>
+    </div>
+
+    <div class="flex-row">
+      <label class="check-label">
+        <input type="checkbox" id="remember"/> Remember me
+      </label>
+      <a class="forgot" href="#">Forgot password?</a>
+    </div>
+
+    <button class="btn-login" onclick="handleLogin()">Sign In →</button>
+
+    <div class="divider">
+      <hr/><span>or continue with</span><hr/>
+    </div>
+
+    <div class="socials">
+      <button class="btn-social google">🔍 Google</button>
+      <button class="btn-social github">🐙 GitHub</button>
+      <button class="btn-social gitlab">🦊 GitLab</button>
+    </div>
+
+    <div class="signup-row">
+      New here? <a href="#">Create an account</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Animate pipeline steps
+  const steps = [
+    document.getElementById('ps1'),
+    document.getElementById('ps2'),
+    document.getElementById('ps3')
+  ];
+  let cur = 0;
+  setInterval(() => {
+    steps.forEach(s => s.classList.remove('active'));
+    cur = (cur + 1) % steps.length;
+    steps[cur].classList.add('active');
+  }, 1500);
+
+  // Toggle password visibility
+  function toggleEye() {
+    const pw = document.getElementById('password');
+    const eye = document.getElementById('eye');
+    if (pw.type === 'password') { pw.type = 'text'; eye.textContent = '🙈'; }
+    else { pw.type = 'password'; eye.textContent = '👁️'; }
+  }
+
+  // Login handler
+  function handleLogin() {
+    const u = document.getElementById('username');
+    const p = document.getElementById('password');
+    const ok = document.getElementById('alert-ok');
+    const err = document.getElementById('alert-err');
+    ok.classList.remove('show');
+    err.classList.remove('show');
+
+    if (!u.value.trim() || !p.value) {
+      u.classList.add('err');
+      p.classList.add('err');
+      err.classList.add('show');
+      setTimeout(() => {
+        u.classList.remove('err');
+        p.classList.remove('err');
+        err.classList.remove('show');
+      }, 2500);
+    } else {
+      ok.classList.add('show');
+      setTimeout(() => ok.classList.remove('show'), 3000);
+    }
+  }
+
+  // Enter key support
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') handleLogin();
+  });
+</script>
+
+</body>
+</html>
