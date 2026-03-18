@@ -1,3 +1,4 @@
+cat > Jenkinsfile << 'EOF'
 pipeline {
     agent any
 
@@ -12,24 +13,26 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building the frontend project...'
-                bat 'echo No build step needed for static site'
+                sh 'echo "No build step needed for static site"'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Running basic file checks...'
-                bat 'if exist index.html (echo index.html exists) else (exit 1)'
-                bat 'if exist style.css (echo style.css exists) else (exit 1)'
-                bat 'if exist app.js (echo app.js exists) else (exit 1)'
-                bat 'if exist login.html (echo login.html exists) else (exit 1)'
+                sh 'test -f index.html && echo "index.html exists"'
+                sh 'test -f style.css && echo "style.css exists"'
+                sh 'test -f app.js && echo "app.js exists"'
+                sh 'test -f login.html && echo "login.html exists"'
             }
         }
 
         stage('Deploy') {
             steps {
-                echo 'Deploying to web server...'
-                bat 'echo Site deployed successfully!'
+                echo 'Deploying to Nginx...'
+                sh 'sudo cp -r * /var/www/html/'
+                sh 'sudo systemctl restart nginx'
+                echo 'Site deployed successfully!'
             }
         }
     }
@@ -43,3 +46,4 @@ pipeline {
         }
     }
 }
+EOF
